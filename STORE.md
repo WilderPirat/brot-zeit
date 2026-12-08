@@ -8,7 +8,7 @@ Alles, was App Store und Play Store beim Einreichen abfragen. Texte zum Kopieren
 |---|---|
 | App-Name | Brot Zeit – Sauerteig |
 | Bundle-ID / Paketname | `io.github.wilderpirat.brotzeit` |
-| Version | 1.0.0 (Build 1) |
+| Version | 1.1.0 (Build 2) |
 | Kategorie | Essen & Trinken (App Store: Food & Drink) |
 | Sprache | Deutsch |
 | Preis | Kostenlos, keine In-App-Käufe, keine Werbung |
@@ -53,7 +53,19 @@ EXTRAS OHNE GRENZEN
 PLANEN UND BACKEN
 • „Fertig um …“: Sag, wann das Brot fertig sein soll, und die App rechnet rückwärts
 • Übernacht-Gare im Kühlschrank für mehr Aroma und flexible Zeiten
-• Backtag-Modus mit Timer für jeden Schritt und Erinnerungen
+• Backtag-Modus mit Timer für jeden Schritt, Erinnerungen und Live-Timer auf dem Sperrbildschirm
+• Dauert ein Schritt länger, rechnet die App die Fertig-Zeit sofort neu
+
+ANSTELLGUT IM BLICK
+• Fütterungen eintragen, Mengen für jedes Verhältnis berechnen
+• Die App sagt dir, wann dein Anstellgut auf dem Höhepunkt ist, und erinnert ans Füttern
+
+BACKTAGEBUCH
+• Foto, Sterne und Notizen zu jedem Brot
+• „Zu flach“, „zu sauer“ & Co. antippen – die App passt das Rezept fürs nächste Mal an
+
+REZEPTE TEILEN
+• Ein Link genügt: Wer ihn öffnet, hat dein Rezept sofort in der App
 
 36 REZEPTIDEEN
 Landbrot, Bauernbrot, Dinkel-Vollkorn, Oliven-Rosmarin, Cranberry-Walnuss, Stollen-Sauerteigbrot, Glühwein-Früchtebrot und viele mehr.
@@ -64,11 +76,11 @@ Drei Stufen bestimmen, wie viel du selbst einstellst.
 Ohne Konto, ohne Werbung, ohne Tracking. Alles bleibt auf deinem Gerät.
 
 **Neuigkeiten in dieser Version**
-Erste Version von Brot Zeit.
+Neu: Anstellgut-Tracker, Backtagebuch mit Fotos, Live-Timer auf dem Sperrbildschirm, Fertig-Prognose im Backtag und Rezepte teilen per Link.
 
 ## Datenschutz-Fragebögen
 
-**Apple – App-Datenschutz:** „Keine Daten erfasst“ (Data Not Collected).
+**Apple – App-Datenschutz:** „Keine Daten erfasst“ (Data Not Collected). Fotos im Backtagebuch bleiben auf dem Gerät und zählen nicht als erfasste Daten.
 **Google – Datensicherheit:**
 - Erhebt die App Nutzerdaten? → Nein
 - Teilt die App Nutzerdaten? → Nein
