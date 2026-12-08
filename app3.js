@@ -39,7 +39,7 @@ sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  else if(d.cat){const i=p.extras.findIndex(x=>x.id===d.cat);if(i>=0)p.extras.splice(i,1);else{const it=ITEMS[d.cat];if(!addEx({id:it.id,n:it.n,kind:it.k,pct:it.def}))return}save();rStart()}
  else if(d.rm){p.extras=p.extras.filter(x=>x.id!==d.rm);save();rStart()}
  else if(b.id==='cuAdd'){const n=exQ.trim().slice(0,30);if(!n)return;const gs=guess(n);if(!addEx({id:'c'+Date.now(),n,kind:gs.kind,w:gs.w,pct:KINDS[gs.kind].def}))return;exQ='';save();rStart()}
- else if(b.id==='saveBtn'){S.saved.unshift({id:Date.now(),name:p.name||'Sauerteigbrot',date:Date.now(),params:JSON.parse(JSON.stringify(p))});save();set('#saveMsg','Gespeichert unter „Gespeichert“.')}
+ else if(b.id==='saveBtn'){S.saved.unshift({id:Date.now(),name:p.name||'Sauerteigbrot',date:Date.now(),params:JSON.parse(JSON.stringify(p))});save();set('#saveMsg','Gespeichert unter „Rezepte“.')}
  else if(b.id==='bakeBtn')startBake()});
 sc.addEventListener('input',e=>{const el=e.target,p=S.params,d=el.dataset;
  if(d.ch){p.ch[d.ch]=+el.value;p.preset='';if(['vk','roggen','dinkel'].includes(d.ch))p.mixMode='char';
@@ -66,7 +66,7 @@ function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)
 function beep(){try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}if(!ac)return;try{[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),gn=ac.createGain();o.frequency.value=880;gn.gain.setValueAtTime(.0001,ac.currentTime+t);gn.gain.exponentialRampToValueAtTime(.3,ac.currentTime+t+.02);gn.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+.25);o.connect(gn).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}catch(e){}}
 function startBake(){audio();const p=S.params,c=calc(p,S.settings);S.active={name:p.name||'Sauerteigbrot',steps:plan(p,S.settings,c),idx:0,at:Date.now(),alerted:-1};save();go('bake')}
 function rBake(){const v=$('#v-bake'),a=S.active;$('#bakeDot').hidden=!a;
- if(!a){v.innerHTML=`<div class="card empty"><h2>Noch kein Backtag</h2><p class="mute">Stell auf „Rezept“ dein Brot zusammen und tipp auf „Backtag starten“. Dann führt dich die App Schritt für Schritt mit Timern durch.</p><div class="row"><button class="btn gold" data-go="start">Zum Rezept</button></div></div>`;return}
+ if(!a){v.innerHTML=`<div class="card empty"><h2>Noch kein Backtag</h2><p class="mute">Stell unter „Planen“ dein Brot zusammen und tipp auf „Backtag starten“. Dann führt dich die App Schritt für Schritt mit Timern durch.</p><div class="row"><button class="btn gold" data-go="start">Zum Rezept</button></div></div>`;return}
  if(a.idx>=a.steps.length){v.innerHTML=`<div class="card now empty"><h2>Fertig gebacken</h2><p class="mute">${esc(a.name)} ist durch. Guten Appetit!</p><div class="row"><button class="btn gold" id="endBake">Backtag beenden</button></div></div>`;return}
  const s=a.steps[a.idx];
  v.innerHTML=`<p class="mute" style="margin-top:16px">${esc(a.name)} · Schritt ${a.idx+1} von ${a.steps.length}</p>

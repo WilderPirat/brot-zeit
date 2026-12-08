@@ -1,5 +1,5 @@
 /* ---------- Version, Benachrichtigungen, Zurück-Taste, Einführung ---------- */
-const VERSION='1.1.0';
+const VERSION='1.2.0';
 const isNative=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const LN=()=>isNative()&&Capacitor.Plugins?Capacitor.Plugins.LocalNotifications:null;
 
@@ -47,11 +47,11 @@ function onboard(){let i=0;const st=S.settings;const el=document.createElement('
  const EQS=EQ.filter(([k])=>['topf','stein','korb','lame','thermo','fridge'].includes(k));
  const pages=[
   ()=>`<h1>Willkommen bei Brot Zeit</h1><p class="lead">Du sagst, was für ein Brot du willst. Die App rechnet die Grammzahlen, plant die Zeiten und begleitet dich mit Timern durch den Backtag.</p><div class="hero2"><svg viewBox="0 0 360 210" aria-hidden="true">${$('#loaf').innerHTML}</svg></div><p class="mute">Drei kurze Fragen, damit die Rezepte zu deiner Küche passen.</p>`,
-  ()=>`<h1>Wie viel Erfahrung hast du?</h1><p class="lead">Das kannst du jederzeit in den Einstellungen ändern.</p><div class="pick">${[['anf','Anfänger','Die App setzt Wasser, Salz und Anstellgut für dich.'],['mit','Ein paar Brote gebacken','Eigener Mehlmix, offene Krume, Autolyse.'],['pro','Profi','Hydration, Salz, Anstellgut und Kühlschrankzeit frei.']].map(([k,n,d])=>`<button data-olv="${k}" class="${st.level===k?'on':''}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>`,
+  ()=>`<h1>Wie viel Erfahrung hast du?</h1><p class="lead">Das kannst du jederzeit unter „Mehr“ ändern.</p><div class="pick">${[['anf','Anfänger','Die App setzt Wasser, Salz und Anstellgut für dich.'],['mit','Ein paar Brote gebacken','Eigener Mehlmix, offene Krume, Autolyse.'],['pro','Profi','Hydration, Salz, Anstellgut und Kühlschrankzeit frei.']].map(([k,n,d])=>`<button data-olv="${k}" class="${st.level===k?'on':''}"><b>${n}</b><span>${d}</span></button>`).join('')}</div>`,
   ()=>`<h1>Was hast du in der Küche?</h1><p class="lead">Danach richtet sich, wie gebacken wird.</p>${EQS.map(([k,n,d])=>`<label class="sw"><input type="checkbox" data-oeq="${k}" ${st.eq[k]?'checked':''}><span></span><div>${n}<em>${d}</em></div></label>`).join('')}
    <div class="sl"><label for="oOvMax">Ofen schafft maximal</label><input type="range" id="oOvMax" min="200" max="300" step="10" value="${st.ovenMax}"><output id="oOvO">${st.ovenMax} °C</output></div>
    <label class="sw"><input type="checkbox" id="oUm" ${st.ovenMode==='umluft'?'checked':''}><span></span><div>Mein Ofen hat nur Umluft</div></label>`,
-  ()=>`<h1>Alles bereit</h1><p class="lead">Unter „Gespeichert“ warten 36 Rezeptideen, vom Landbrot bis zum Weihnachtsbrot. Oder du baust dein eigenes.</p><div class="hero2"><svg viewBox="0 0 360 210" aria-hidden="true">${$('#loaf').innerHTML}</svg></div>
+  ()=>`<h1>Alles bereit</h1><p class="lead">Unter „Rezepte“ warten 36 Ideen, vom Landbrot bis zum Weihnachtsbrot. Noch kein Anstellgut? Unter „Anstellgut“ setzt du in 7 Tagen eins an.</p><div class="hero2"><svg viewBox="0 0 360 210" aria-hidden="true">${$('#loaf').innerHTML}</svg></div>
    <p class="mute">Tipp: Erlaube Benachrichtigungen, wenn du einen Backtag startest. Dann erinnert dich die App an jeden Schritt.</p>`];
  const render=()=>{const last=i===pages.length-1;el.innerHTML=`<div class="wrap">${i<pages.length-1?'<button class="skip" data-oskip>Überspringen</button>':'<div style="height:44px"></div>'}<div class="dots">${pages.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>${pages[i]()}
   <div class="foot">${i&&!last?'<button class="btn" data-oback>Zurück</button>':''}${last?'<button class="btn" data-ofin="saved">Ideen ansehen</button><button class="btn gold" data-ofin="start">Eigenes Brot</button>':'<button class="btn gold" data-onext>Weiter</button>'}</div></div>`;el.scrollTop=0};
