@@ -1,5 +1,5 @@
 /* ---------- Version, Benachrichtigungen, Zurück-Taste, Einführung ---------- */
-const VERSION='1.0.0';
+const VERSION='1.1.0';
 const isNative=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
 const LN=()=>isNative()&&Capacitor.Plugins?Capacitor.Plugins.LocalNotifications:null;
 
