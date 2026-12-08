@@ -8,7 +8,7 @@ Alles, was App Store und Play Store beim Einreichen abfragen. Texte zum Kopieren
 |---|---|
 | App-Name | Brot Zeit – Sauerteig |
 | Bundle-ID / Paketname | `io.github.wilderpirat.brotzeit` |
-| Version | 1.1.0 (Build 2) |
+| Version | 1.2.0 (Build 3) |
 | Kategorie | Essen & Trinken (App Store: Food & Drink) |
 | Sprache | Deutsch |
 | Preis | Kostenlos, keine In-App-Käufe, keine Werbung |
@@ -59,6 +59,19 @@ PLANEN UND BACKEN
 ANSTELLGUT IM BLICK
 • Fütterungen eintragen, Mengen für jedes Verhältnis berechnen
 • Die App sagt dir, wann dein Anstellgut auf dem Höhepunkt ist, und erinnert ans Füttern
+• Noch keins? In 7 Tagen setzt du mit der App dein eigenes an, Schritt für Schritt
+• 5 Rezepte für die Reste: Pancakes, Cracker, Pizzateig, Waffeln, Fladenbrot
+
+LERNEN BEIM BACKEN
+• Fehler-Doktor: Brot zu flach, zu sauer, zu dicht? Ursache, Lösung und automatische Rezept-Anpassung
+• Zu jedem Backschritt eine Erklärung „Wie geht das genau?“
+• Glossar mit allen Begriffen von Autolyse bis Ofentrieb
+
+PRAKTISCH
+• „Was kann ich damit backen?“: Mehl eingeben, passende Brote bekommen
+• Am Backtag bleibt der Bildschirm an, auf Wunsch mit großer Schrift
+• Home-Widget mit Anstellgut und aktuellem Backschritt
+• Backup in iCloud Drive
 
 BACKTAGEBUCH
 • Foto, Sterne und Notizen zu jedem Brot
@@ -76,7 +89,7 @@ Drei Stufen bestimmen, wie viel du selbst einstellst.
 Ohne Konto, ohne Werbung, ohne Tracking. Alles bleibt auf deinem Gerät.
 
 **Neuigkeiten in dieser Version**
-Neu: Anstellgut-Tracker, Backtagebuch mit Fotos, Live-Timer auf dem Sperrbildschirm, Fertig-Prognose im Backtag und Rezepte teilen per Link.
+Neu: Anstellgut in 7 Tagen ansetzen, Reste-Rezepte, Fehler-Doktor, Glossar und Erklärungen zu jedem Schritt, „Was kann ich damit backen?“, Bildschirm bleibt am Backtag an, Home-Widget und Backup in iCloud.
 
 ## Datenschutz-Fragebögen
 
@@ -93,7 +106,7 @@ Neu: Anstellgut-Tracker, Backtagebuch mit Fotos, Live-Timer auf dem Sperrbildsch
 
 ## Hinweis für die App-Prüfung (Apple „Notes for Review“)
 
-Brot Zeit is an offline sourdough bread calculator and baking planner. No login is required. To try it: open "Gespeichert", pick any recipe idea, then tap "Backtag starten" – the app guides through each step with timers and schedules a local notification when a timer ends. All data stays on the device.
+Brot Zeit is an offline sourdough bread calculator and baking planner. No login is required. To try it: open "Rezepte", pick any recipe idea, then tap "Backtag starten" – the app guides through each step with timers and schedules a local notification when a timer ends. All data stays on the device.
 
 ## Bilder
 
