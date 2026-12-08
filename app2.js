@@ -1,3 +1,6 @@
+/* Standardmengen der Katalog-Zutaten (wurden von den Art-Vorgaben überschrieben) */
+CAT.forEach(([,a])=>a.forEach(([id,,,def])=>{ITEMS[id].def=def}));
+
 function tips(st,c,p){const t=[],eq=st.eq;
  if(!eq.topf&&!eq.stein)t.push('Ohne Topf oder Stein wird das Brot flacher. Ein Gusseisentopf (4–5 l) bringt den größten Sprung.');
  if(eq.topf&&st.form==='oval')t.push('Länglich geformt: prüf, ob der Teigling in deinen Topf passt.');
@@ -70,7 +73,7 @@ function pane(){const st=S.settings,p=S.params,lv=st.level;let h='';
   h+=`</section>${next('extras','Extras')}`}
  else if(sub==='extras'){
   h+=`<section class="card"><h3>Deine Extras <span class="d">${p.extras.length}/${maxEx()}</span></h3>${p.extras.length?p.extras.map(e=>exRow(e,lv)).join(''):'<p class="mute">Noch keine Extras.</p>'}<p class="mute toast" id="exMsg" aria-live="polite"></p></section>
-  <section class="card"><h3>Hinzufügen</h3><input id="exQ" type="search" maxlength="30" placeholder="Suchen oder eigene eingeben, z. B. Senf" value="${esc(exQ)}" aria-label="Zutat suchen"><div id="exRes"></div></section>${next('zeit','Zeitplan')}`}
+  <section class="card"><h3>Hinzufügen</h3><input id="exQ" type="search" maxlength="30" placeholder="Zutat suchen oder eigene eingeben" value="${esc(exQ)}" aria-label="Zutat suchen"><div id="exRes"></div></section>${next('zeit','Zeitplan')}`}
  else if(sub==='zeit'){
   h+=`<section class="card"><h3>Zeitplan</h3><div class="seg"><button data-mode="now" class="${p.mode==='now'?'on':''}">Jetzt starten</button><button data-mode="end" class="${p.mode==='end'?'on':''}">Fertig um …</button></div>
   ${p.mode==='end'?`<label class="field">Brot fertig gebacken am<input type="datetime-local" id="endIn" value="${esc(p.end)}"></label>`:''}
