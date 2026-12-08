@@ -1,0 +1,23 @@
+{
+  "name": "brot-zeit-native",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native Hülle (Capacitor) für Brot Zeit – iOS und Android",
+  "scripts": {
+    "copy": "node copy-web.mjs",
+    "sync": "node copy-web.mjs && npx cap sync",
+    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#4a2a16' --iconBackgroundColorDark '#4a2a16' --splashBackgroundColor '#4a2a16' --splashBackgroundColorDark '#4a2a16'",
+    "ios": "node copy-web.mjs && npx cap sync ios && npx cap open ios",
+    "android": "node copy-web.mjs && npx cap sync android && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/local-notifications": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.1.1"
+  }
+}
