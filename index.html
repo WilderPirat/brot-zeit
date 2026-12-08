@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="description" content="Sauerteigbrot planen: Mengen in Gramm, Zeitplan, Backtag-Timer – passend zu deiner Ausrüstung.">
 <title>Brot Zeit</title>
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="style2.css"></head><body>
 <header class="hero" id="hero"><div class="wrap">
  <div class="top"><h1>Brot Zeit</h1><button class="badge" id="lvBadge" title="Stufe ändern"></button></div>
  <svg class="loaf" id="loaf" viewBox="0 0 360 210" role="img" aria-label="Anschnitt des Brots"></svg>
@@ -16,12 +16,14 @@
 <main class="wrap">
  <section class="view" id="v-start"><div id="startCtl"></div></section>
  <section class="view" id="v-bake" hidden></section>
+ <section class="view" id="v-starter" hidden></section>
  <section class="view" id="v-saved" hidden></section>
  <section class="view" id="v-set" hidden></section>
 </main>
 <nav><div class="in">
  <button data-go="start" class="on"><svg viewBox="0 0 24 24"><path d="M4 12c0-4 3.6-7 8-7s8 3 8 7v6H4z"/><path d="M9 9l1.5 2M13 8l1.5 2"/></svg>Rezept</button>
  <button data-go="bake"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Backtag<i class="dot" id="bakeDot" hidden></i></button>
+ <button data-go="starter"><svg viewBox="0 0 24 24"><path d="M7 3h10M8 3v2M16 3v2"/><path d="M6 6h12v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 12c2-1 4 1 6 0s4-1 6 0"/></svg>Anstellgut</button>
  <button data-go="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Gespeichert</button>
  <button data-go="set"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</button>
 </div></nav>
@@ -31,6 +33,7 @@
 <script src="app4.js"></script>
 <script src="app5.js"></script>
 <script src="app6.js"></script>
+<script src="app7.js"></script>
 <script>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(i,0,0,180,180);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}};i.src='icon.svg'}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
