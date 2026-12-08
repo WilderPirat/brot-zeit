@@ -30,7 +30,11 @@ npm run ios
 ```
 Xcode öffnet sich. Dann:
 1. Links auf **App** klicken → Reiter **Signing & Capabilities** → bei **Team** deinen Apple-Account wählen.
-2. In **Info** einen Eintrag `App Uses Non-Exempt Encryption` mit dem Wert **NO** hinzufügen (erspart die Export-Frage bei jedem Upload).
+2. Reiter **Info** → unter „Custom iOS Target Properties“ mit **+** diese Einträge hinzufügen:
+   - `App Uses Non-Exempt Encryption` → **NO** (erspart die Export-Frage bei jedem Upload)
+   - `Privacy - Camera Usage Description` → *Für Fotos deiner Brote im Backtagebuch.*
+   - `Privacy - Photo Library Usage Description` → *Für Fotos deiner Brote im Backtagebuch.*
+   Ohne die beiden Privacy-Einträge stürzt die App ab, sobald du im Backtagebuch ein Foto auswählst.
 3. iPhone per Kabel anschließen, oben als Ziel wählen, ▶︎ drücken. Beim ersten Mal auf dem iPhone unter Einstellungen → Allgemein → VPN & Geräteverwaltung dem Entwickler vertrauen.
 4. Für den App Store: Ziel **Any iOS Device**, Menü **Product → Archive**, dann **Distribute App → App Store Connect**.
 
@@ -51,8 +55,25 @@ npm run sync
 ```
 Danach in Xcode bzw. Android Studio neu bauen. Vor jedem Store-Update die Versionsnummer erhöhen (Xcode: General → Version/Build, Android: `versionCode` und `versionName` in `android/app/build.gradle`) und `VERSION` in `app6.js` anpassen.
 
+## Live-Timer auf dem Sperrbildschirm (optional, nur iPhone)
+
+Damit der laufende Backtag-Timer auf dem Sperrbildschirm und in der Dynamic Island erscheint. Die Dateien liegen in `native/ios-live-activity/`. Das ist einmalig etwa 15 Minuten Klickarbeit in Xcode. Ohne diesen Schritt funktioniert die App ganz normal, nur ohne Live-Timer.
+
+1. **Widget-Erweiterung anlegen:** In Xcode Menü **File → New → Target…** → **Widget Extension** → Weiter. Name: `BrotZeitWidget`. Haken bei **Include Live Activity** setzen, die anderen Haken (Control, Configuration App Intent) weglassen. Fertigstellen, die Frage nach „Activate scheme“ mit **Don’t Activate** beantworten.
+2. **Vorlagen ersetzen:** Im neuen Ordner `BrotZeitWidget` links alle `.swift`-Dateien löschen (Move to Trash). Dann die Dateien `BrotZeitWidgetBundle.swift` und `BrotZeitLiveActivityWidget.swift` aus `native/ios-live-activity/` in diesen Ordner ziehen. Beim Dialog nur das Target **BrotZeitWidget** anhaken.
+3. **App-Dateien hinzufügen:** `LiveActivityPlugin.swift` und `BrotZeitViewController.swift` in den Ordner **App** ziehen, nur Target **App** anhaken.
+4. **Gemeinsame Datei:** `BrotZeitAttributes.swift` in den Ordner **App** ziehen und dabei **beide** Targets anhaken (App und BrotZeitWidget).
+5. **Plugin anmelden:** `App/Main.storyboard` öffnen, den View Controller anklicken, rechts im **Identity Inspector** bei **Class** `BrotZeitViewController` eintragen (Module: App).
+6. **Live Activities erlauben:** Target **App** → Reiter **Info** → Eintrag `Supports Live Activities` → **YES**.
+7. **Signieren:** Target **BrotZeitWidget** → Signing & Capabilities → gleiches **Team** wie bei der App wählen.
+8. ▶︎ drücken. Beim nächsten Backtag erscheint der Timer auf dem Sperrbildschirm.
+
+Wichtig: Nach `npx cap sync` bleiben diese Änderungen erhalten. Nur wenn du den Ordner `ios` löschst und neu anlegst, musst du die Schritte wiederholen.
+
 ## Was nativ anders ist
 
 - **Benachrichtigungen:** Beim Start eines Backtags fragt die App nach der Erlaubnis. Danach kommt am Ende jedes Timers eine Erinnerung, auch wenn die App geschlossen ist.
 - **Zurück-Taste (Android):** Springt durch die zuletzt besuchten Tabs und Schritte zurück.
+- **Live-Timer (iOS):** Wenn eingerichtet, zeigt der Sperrbildschirm den aktuellen Schritt mit Countdown.
+- **Teilen:** Rezepte gehen über das normale Teilen-Menü des Handys raus.
 - Kein Service Worker nötig, die Dateien liegen in der App.
