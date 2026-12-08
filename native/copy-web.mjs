@@ -7,9 +7,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
 const out = join(here, 'www');
 const files = [
-  'index.html', 'style.css', 'style2.css', 'privacy.html', 'manifest.webmanifest', 'icon.svg',
+  'index.html', 'style.css', 'style2.css', 'style3.css', 'privacy.html', 'manifest.webmanifest', 'icon.svg',
   'maskable.svg',
-  'app1.js', 'app2.js', 'app3.js', 'app4.js', 'app5.js', 'app6.js', 'app7.js'
+  'app1.js', 'app2.js', 'app3.js', 'app4.js', 'app5.js', 'app6.js', 'app7.js', 'app8.js'
 ];
 
 rmSync(out, { recursive: true, force: true });

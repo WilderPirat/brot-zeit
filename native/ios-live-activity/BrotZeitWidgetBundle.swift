@@ -5,6 +5,7 @@ import SwiftUI
 @main
 struct BrotZeitWidgetBundle: WidgetBundle {
     var body: some Widget {
+        BrotZeitHomeWidget()
         BrotZeitLiveActivityWidget()
     }
 }

@@ -1,6 +1,6 @@
 {
   "name": "brot-zeit-native",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "description": "Native Hülle (Capacitor) für Brot Zeit – iOS und Android",
   "scripts": {
@@ -13,6 +13,7 @@
   "dependencies": {
     "@capacitor/android": "^9.1.1",
     "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
     "@capacitor/ios": "^9.1.1",
     "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/share": "^9.0.2"
