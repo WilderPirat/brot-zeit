@@ -1,0 +1,24 @@
+/* Version 1.2 */
+.gl{padding:12px 0;border-bottom:1px solid var(--line)}.gl:last-child{border:0}.gl b{font-size:16px}.gl p{margin:4px 0 0;color:var(--ink)}
+.sheet input[type=search]{width:100%;font:16px system-ui,-apple-system,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin:6px 0 8px;box-sizing:border-box}
+.sheet .card h3{margin:0 0 6px}.sheet .card p{margin:0}
+.sheet .chips{flex-wrap:wrap}
+.how{margin:10px 0 2px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:8px}
+.how summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center;list-style:none}
+.how summary::-webkit-details-marker{display:none}.how summary::before{content:'＋';margin-right:6px}.how[open] summary::before{content:'－'}
+.how p{margin:4px 0 0;line-height:1.5}
+.how2{margin:8px 0 0;color:var(--mute);line-height:1.5}
+.link.light{color:inherit;opacity:.85;margin-top:6px}
+.prog .notice{margin:10px 0}.prog details.sub{margin-top:8px}.prog details.sub summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.prog .tl li.cur b{color:light-dark(#8a5a12,var(--gold))}.prog .tl li.past{opacity:.6}
+.prog .tl li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:6px 0}.prog .tl li p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.progStart{border:2px solid var(--gold)}
+ol.steps{padding-left:22px;line-height:1.55}ol.steps li{margin:6px 0}
+.wkList{display:grid;gap:8px;margin:10px 0}
+.wkItem{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;color:var(--ink);cursor:pointer;font:inherit;min-height:52px}
+.wkItem b{display:block}.wkItem span{color:var(--mute);font-size:14px}
+.fileBtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+.fileBtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#v-bake.big #nowCard h2{font-size:34px;line-height:1.15}
+#v-bake.big #nowCard>p,#v-bake.big .how p{font-size:21px;line-height:1.5}
+#v-bake.big .btn{min-height:60px;font-size:19px}
