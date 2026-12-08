@@ -9,13 +9,13 @@ function rOut(){const st=S.settings,p=S.params,c=calc(p,st),steps=plan(p,st,c);
  set('#oHyd',p.hyd+' %');set('#oSalt',nf((+p.salt).toFixed(1))+' %');set('#oSp',p.sp+' %');set('#oColdH',p.coldH+' h');
  c.ex.forEach(e=>{const o=document.querySelector(`[data-exo="${CSS.escape(e.id)}"]`);if(o)o.textContent=nf(e.pct)+' % · '+(e.g<10?g1(e.g):g(e.g))+(e.liq>=1?` · bringt ${g(e.liq)} Wasser mit`:'')});
  set('#zeitSum',`Start ${when(start)} · fertig ${when(end)} · gesamt ${dur((end-start)/6e4)}`);
- drawLoaf(c,st,p);set('#hD',g(c.D));set('#hH',Math.round(c.hyd*100)+' %');set('#hE',(p.mode==='end'?'':day(end)+' ')+hm(end));
+ drawLoaf(c,st,p);set('#hD',g(c.D));set('#hH',Math.round(c.hyd*100)+' %');set('#hE',hm(end));set('#hEd','fertig '+day(end));
  const out=$('#out');if(!out)return;
  const late=p.mode==='end'&&start<Date.now()-6e4,wetEx=c.ex.filter(e=>e.liq>=1);
  let h=`<section class="card"><div class="sheetHead"><input id="nameIn" type="text" maxlength="40" placeholder="Name, z. B. Sonntagsbrot" value="${esc(p.name)}" aria-label="Name des Rezepts"></div>
  <div class="row"><button class="btn" id="saveBtn">Speichern</button><button class="btn gold" id="bakeBtn">Backtag starten</button></div><p class="mute toast" id="saveMsg" aria-live="polite"></p>
  <table class="ing"><tbody><tr class="grp"><td colspan="2">Anstellgut auffrischen</td></tr>
- <tr><td>Anstellgut</td><td>${g(c.refresh)}</td></tr><tr><td>${st.starter==='roggen'?'Roggenmehl 1150':'Weizenmehl 550'}</td><td>${g(c.refresh)}</td></tr><tr><td>Wasser</td><td>${g(c.refresh)}</td></tr>
+ <tr><td>Anstellgut</td><td>${g(c.refresh)}</td></tr><tr><td>${st.starter==='roggen'?'Roggen 1150':'Weizen 550'}</td><td>${g(c.refresh)}</td></tr><tr><td>Wasser</td><td>${g(c.refresh)}</td></tr>
  <tr class="grp"><td colspan="2">Hauptteig</td></tr>${c.flours.map(f=>`<tr><td>${f.n}</td><td>${g(f.g)}</td></tr>`).join('')}
  <tr><td>Wasser${wetEx.length?`<small class="note">schon ${g(c.ex.reduce((a,e)=>a+e.liq,0))} weniger wegen ${esc(wetEx.map(e=>e.n).join(', '))}</small>`:''}</td><td>${g(c.water)}</td></tr><tr><td>Anstellgut, aufgefrischt</td><td>${g(c.Sg)}</td></tr><tr><td>Salz</td><td>${g1(c.saltG)}</td></tr>
  ${c.ex.length?`<tr class="grp"><td colspan="2">Extras</td></tr>${c.ex.map(e=>`<tr><td>${esc(e.n)}</td><td>${e.g<10?g1(e.g):g(e.g)}</td></tr>`).join('')}${c.soakW?`<tr><td>Wasser zum Einweichen</td><td>${g(c.soakW)}</td></tr>`:''}`:''}</tbody></table>
