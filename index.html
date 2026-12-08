@@ -5,14 +5,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Brot Zeit">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="description" content="Sauerteigbrot planen: Mengen in Gramm, Zeitplan, Backtag-Timer – passend zu deiner Ausrüstung.">
 <title>Brot Zeit</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
 <header class="hero" id="hero"><div class="wrap">
  <div class="top"><h1>Brot Zeit</h1><button class="badge" id="lvBadge" title="Stufe ändern"></button></div>
  <svg class="loaf" id="loaf" viewBox="0 0 360 210" role="img" aria-label="Anschnitt des Brots"></svg>
- <div class="figs"><div><b id="hD">–</b><span>Teig</span></div><div><b id="hH">–</b><span>Hydration</span></div><div><b id="hE">–</b><span>fertig</span></div></div>
+ <div class="figs"><div><b id="hD">–</b><span>Teig</span></div><div><b id="hH">–</b><span>Hydration</span></div><div><b id="hE">–</b><span id="hEd">fertig</span></div></div>
 </div></header>
 <main class="wrap">
  <section class="view" id="v-start"><div id="startCtl"></div></section>
@@ -31,6 +30,7 @@
 <script src="app3.js"></script>
 <script src="app4.js"></script>
 <script src="app5.js"></script>
+<script src="app6.js"></script>
 <script>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=180;c.getContext('2d').drawImage(i,0,0,180,180);const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');document.head.appendChild(l)}catch(e){}};i.src='icon.svg'}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body></html>
