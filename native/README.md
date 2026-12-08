@@ -70,10 +70,33 @@ Damit der laufende Backtag-Timer auf dem Sperrbildschirm und in der Dynamic Isla
 
 Wichtig: Nach `npx cap sync` bleiben diese Änderungen erhalten. Nur wenn du den Ordner `ios` löschst und neu anlegst, musst du die Schritte wiederholen.
 
+## Version 1.2: Bildschirm an, Widget, iCloud (nur iPhone)
+
+Die Datei `native/ios-live-activity/BrotZeitNativePlugin.swift` bringt drei Dinge: Der Bildschirm bleibt am Backtag an, das Home-Widget bekommt seine Daten und deine Daten werden in iCloud gesichert.
+
+**Teil A – geht auch mit kostenlosem Apple-Account:**
+1. `BrotZeitNativePlugin.swift` in den Ordner **App** ziehen, nur Target **App** anhaken.
+2. Falls du den Live-Timer oben noch **nicht** eingerichtet hast: zusätzlich `LiveActivityPlugin.swift`, `BrotZeitAttributes.swift` und `BrotZeitViewController.swift` in den Ordner **App** ziehen (nur Target **App**) und Schritt 5 vom Live-Timer machen (Class im Storyboard).
+3. Falls du ihn schon eingerichtet hast: `BrotZeitViewController.swift` in Xcode durch die neue Version ersetzen (sie meldet jetzt beide Plugins an).
+4. Im Terminal `npm install` und `npm run sync`, dann ▶︎.
+
+Danach bleibt der Bildschirm am Backtag an, und „Backup sichern“ öffnet das Teilen-Menü („In Dateien sichern“ → iCloud Drive).
+
+**Teil B – braucht den bezahlten Apple-Developer-Account (99 €/Jahr):**
+1. Widget-Erweiterung wie beim Live-Timer anlegen (Schritte 1 und 2), zusätzlich `BrotZeitHomeWidget.swift` in den Ordner `BrotZeitWidget` ziehen (nur Target **BrotZeitWidget**). `BrotZeitWidgetBundle.swift` durch die neue Version ersetzen.
+2. Target **App** → Signing & Capabilities → **+ Capability** → **App Groups** → `group.io.github.wilderpirat.brotzeit` anlegen und anhaken.
+3. Dasselbe beim Target **BrotZeitWidget** (gleiche Gruppe anhaken).
+4. Target **App** → **+ Capability** → **iCloud** → Haken bei **Key-value storage**.
+5. ▶︎ drücken. Auf dem Home-Bildschirm lange drücken → **+** → „Brot Zeit“ suchen → Widget hinzufügen.
+
+Ohne Teil B funktioniert alles andere normal, das Widget bleibt dann leer und die automatische iCloud-Sicherung bleibt nur auf dem Gerät. Unabhängig davon sind die App-Daten im normalen iPhone-Backup (iCloud-Backup) enthalten.
+
 ## Was nativ anders ist
 
 - **Benachrichtigungen:** Beim Start eines Backtags fragt die App nach der Erlaubnis. Danach kommt am Ende jedes Timers eine Erinnerung, auch wenn die App geschlossen ist.
 - **Zurück-Taste (Android):** Springt durch die zuletzt besuchten Tabs und Schritte zurück.
 - **Live-Timer (iOS):** Wenn eingerichtet, zeigt der Sperrbildschirm den aktuellen Schritt mit Countdown.
 - **Teilen:** Rezepte gehen über das normale Teilen-Menü des Handys raus.
+- **Bildschirm an:** Am Backtag geht das Display nicht aus (abschaltbar unter Mehr).
+- **Backup:** Geht über das Teilen-Menü, z. B. direkt in iCloud Drive.
 - Kein Service Worker nötig, die Dateien liegen in der App.
